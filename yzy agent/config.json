@@ -1,0 +1,67 @@
+{
+  "project": {
+    "name": "智能助手",
+    "version": "0.3.0",
+    "description": "基于大模型的智能问答系统，辅助办公服务"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 16666,
+    "api_base": "/api/office"
+  },
+  "models": {
+    "embedding": {
+      "path": "src/rag/models/large-zh-v1.5",
+      "device": "cuda:0"
+    },
+    "whisper": {
+      "path": "models/whisper/v3",
+      "device": "cuda:0"
+    },
+    "sensevoice": {
+      "model": "models/SenseVoiceSmall",
+      "trust_remote_code": false,
+      "vad_model": "fsmn-vad",
+      "vad_kwargs": {
+        "max_single_segment_time": 30000
+      },
+      "device": "cuda:0",
+      "ffmpeg_path": "D:/google download/ffmpeg-2025-06-08-git-5fea5e3e11-essentials_build/bin"
+    },
+    "llm": {
+      "default": "deepseek-r1",
+      "alternative": [
+        "deepseek-r1",
+        ""
+      ],
+      "endpoint": "",
+      "api_key": ""
+    }
+  },
+  "database": {
+    
+  },
+  "knowledge_base": {
+    
+  },
+  "file_processing": {
+   
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/info_disclosure_agent.log"
+  },
+  "api_endpoints": {
+    "chat": "",
+    "inspiration": "",
+    "policy-analysis": "",
+    "meeting_summary": "",
+    "generate_notice": "",
+    "generate_announcement": "",
+    "generate_request": "",
+    "opinion": "意见生成",
+    "letter": "",
+    "analysis": "",
+    "speech_to_text": "语音转文字服务"
+  }
+}
